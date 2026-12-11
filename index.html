@@ -8,9 +8,10 @@
         h1, h2 { color: darkblue; }
         img { max-width: 100%; }
     </style>
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
 </head>
 <body>
-    <img src="WebBanner2026.png" alt="University of Surrey banner">
+    <img src="WebBanner2026.png" alt="University of Surrey banner" width="600">
     <h1>Why Is Landing on Mars So Difficult?</h1>
     <h2>The Engineering Behind Successful Martian Landings</h2>
     <p>University of Surrey - ENG0018 Conference Project</p>
@@ -60,6 +61,42 @@
 <p>Is too thin for parachutes alone to slow the craft for a safe landing.</p>
 <p><a href="#ref-troche">(Troche, 2024)</a></p>
     </div>
+
+    <!-- Aerodynamic drag chart -->
+    <div id="chart_div" style="width: 800px; max-width: 100%; height: 400px;"></div>
+    <div id="DragChart_InText">
+        <p><small>Graph 1: Calculated aerodynamic drag on Earth and Mars at different velocities. Assumed atmospheric densities are 1.225 kg/m³ and 0.020 kg/m³ respectively, with a cross-sectional area of 10 m² and a drag coefficient of 1.5. These are illustrative calculations using Equation 1, not measured landing data.</small></p>
+        <p>Graph 1 shows that drag increases with the square of velocity. At the same velocity, the drag force is considerably lower on Mars, demonstrating why atmospheric braking alone is less effective.</p>
+    </div>
+
+    <script type="text/javascript">
+        google.charts.load('current', {'packages': ['corechart']});
+        google.charts.setOnLoadCallback(drawChart);
+
+        function drawChart() {
+            var data = google.visualization.arrayToDataTable([
+                ['Velocity (m/s)', 'Earth', 'Mars'],
+                [0, 0, 0],
+                [50, 22.969, 0.375],
+                [100, 91.875, 1.5],
+                [150, 206.719, 3.375],
+                [200, 367.5, 6],
+                [250, 574.219, 9.375],
+                [300, 826.875, 13.5]
+            ]);
+
+            var options = {
+                title: 'Aerodynamic Drag on Earth and Mars',
+                hAxis: {title: 'Velocity (m/s)'},
+                vAxis: {title: 'Drag Force (kN)', minValue: 0},
+                colors: ['blue', 'red'],
+                legend: {position: 'bottom'}
+            };
+
+            var chart = new google.visualization.LineChart(document.getElementById('chart_div'));
+            chart.draw(data, options);
+        }
+    </script>
 
     <div id="HeatShields_InText">
 <h2 id="heat-shields">Atmospheric Entry and Heat Shields</h2>
@@ -184,7 +221,8 @@
           + displayWordCount("Parachutes_InText")
           + displayWordCount("PoweredDescent_InText")
           + displayWordCount("FutureMissions_InText")
-          + displayWordCount("Conclusion_InText");
+          + displayWordCount("Conclusion_InText")
+          + displayWordCount("DragChart_InText");
         // Display the total word count
         document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
       }
